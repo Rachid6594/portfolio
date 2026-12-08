@@ -128,6 +128,12 @@
     document.title = r.route === "accueil" ? TITLE + " | Développeur full stack" : name + " | " + TITLE;
     setMenu(false, true);
     if (r.route === "accueil" && !homeSeen) { homeSeen = true; if (termPlay) termPlay(); playCounts(); }
+    if (r.route === "parcours") {
+      if (jRoad && !jRoadLen) {
+        try { jRoadLen = jRoad.getTotalLength(); } catch (err) {}
+      }
+      setJourney(jStep);
+    }
     window.scrollTo(0, 0);
     if (!firstRender) { try { h1.focus({ preventScroll: true }); } catch (e) {} }
     firstRender = false;
@@ -180,7 +186,7 @@
   var active = -1, current = [];
   function find(q) {
     q = norm(q.trim());
-    if (!q) return index.filter(function (x) { return x.type === "Page"; }).concat(index.filter(function (x) { return x.type === "Projet" && /#\/projets\/(lanaya|relayads)/.test(x.href); }));
+    if (!q) return index.filter(function (x) { return x.type === "Page"; }).concat(index.filter(function (x) { return x.type === "Projet" && /#\/projets\/(mobile-money|lanaya|relayads)/.test(x.href); }));
     var out = [];
     index.forEach(function (x) {
       var sc = 0;
@@ -254,6 +260,173 @@
       items[i].focus();
     }
   });
+
+  /* ---------- Parcours : étapes sur la carte ---------- */
+  var jStops = $$(".journey-stop");
+  var jPos = {
+    koudougou: "247.5 197.9", bobo: "149.0 253.9", ouaga: "290.4 191.7",
+    sante: "296.0 122.9", talent: "195.8 190.3", uv: "201.8 155.4"
+  };
+  var jMe = $("#j-me"), jUp = $("#j-up"), jDown = $("#j-down"), jCount = $("#j-count"), jRoad = $("#j-road");
+  var jBf = $("#j-layer-bf"), jOuaga = $("#j-layer-ouaga"), jName = $("#j-map-name"), jTitle = $("#j-map-title");
+  var jPanel = $("#j-panel");
+  var jStep = 0, jLen = jStops.length, jRoadLen = 0, jLock = false;
+  if (jRoad && jRoad.getTotalLength) {
+    try { jRoadLen = jRoad.getTotalLength(); } catch (e) { jRoadLen = 0; }
+  }
+  function setJourney(n, fromScroll) {
+    if (!jLen) return;
+    jStep = Math.max(0, Math.min(jLen - 1, n));
+    var stop = jStops[jStep];
+    var map = stop.getAttribute("data-map") || "bf";
+    var spot = stop.getAttribute("data-spot");
+    var inCity = map === "ouaga";
+    jStops.forEach(function (el, i) {
+      var on = i === jStep;
+      el.classList.toggle("is-on", on);
+      if (on) el.setAttribute("aria-current", "true");
+      else el.removeAttribute("aria-current");
+    });
+    if (!fromScroll && stop && stop.scrollIntoView) {
+      jLock = true;
+      stop.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      window.setTimeout(function () { jLock = false; }, 420);
+    }
+    function showSvg(el, on) {
+      if (!el) return;
+      el.classList.toggle("is-off", !on);
+      if (on) el.removeAttribute("hidden");
+      else el.setAttribute("hidden", "");
+    }
+    showSvg(jBf, !inCity);
+    showSvg(jOuaga, inCity);
+    if (jName) jName.textContent = inCity ? "Ouagadougou" : "Burkina Faso";
+    if (jTitle) jTitle.textContent = inCity ? "Carte d’Ouagadougou" : "Carte du Burkina Faso";
+    $$(".j-city").forEach(function (el) {
+      if (el.getAttribute("data-spot") === spot) el.classList.add("is-here");
+      else el.classList.remove("is-here");
+    });
+    if (jMe) {
+      jMe.style.transform = "";
+      jMe.setAttribute("transform", "translate(" + (jPos[spot] || jPos.koudougou) + ")");
+    }
+    if (jCount) jCount.textContent = (jStep + 1) + " / " + jLen;
+    if (jUp) jUp.disabled = jStep === 0;
+    if (jDown) jDown.disabled = jStep === jLen - 1;
+    if (jRoad && jRoadLen) {
+      var seen = jStep >= 1 ? (jStep >= 2 ? 1 : 0.5) : 0;
+      jRoad.classList.toggle("is-on", jStep >= 1 && !inCity);
+      jRoad.style.strokeDasharray = String(jRoadLen);
+      jRoad.style.strokeDashoffset = String(jRoadLen * (1 - seen));
+    }
+  }
+  if (jUp) jUp.addEventListener("click", function () { setJourney(jStep - 1); });
+  if (jDown) jDown.addEventListener("click", function () { setJourney(jStep + 1); });
+  jStops.forEach(function (el, i) {
+    el.addEventListener("click", function () { setJourney(i); });
+  });
+  if (jPanel && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (jLock) return;
+      var best = null, ratio = 0;
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio > ratio) {
+          ratio = e.intersectionRatio;
+          best = e.target;
+        }
+      });
+      if (!best) return;
+      var i = jStops.indexOf(best);
+      if (i >= 0 && i !== jStep) setJourney(i, true);
+    }, { root: jPanel, threshold: [0.45, 0.7, 0.9] });
+    jStops.forEach(function (el) { io.observe(el); });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (parse().route !== "parcours") return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowUp") { e.preventDefault(); setJourney(jStep - 1); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setJourney(jStep + 1); }
+  });
+  setJourney(0);
+
+  /* ---------- Contact : copier, mailto ---------- */
+  var MAIL = "konateaskia1@gmail.com";
+  function copyText(text, btn) {
+    function mark(ok) {
+      var prev = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", prev);
+      btn.textContent = ok ? "Copié" : "Échec";
+      btn.classList.toggle("is-copied", ok);
+      window.setTimeout(function () {
+        btn.textContent = prev;
+        btn.classList.remove("is-copied");
+      }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      mark(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { mark(true); }).catch(fallback);
+    } else fallback();
+  }
+  $$("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy") || "", btn); });
+  });
+  var cForm = $("#contact-form");
+  var cStatus = $("#c-form-status");
+  function showStatus(msg, ok) {
+    if (!cStatus) return;
+    cStatus.hidden = !msg;
+    cStatus.textContent = msg || "";
+    cStatus.classList.toggle("is-ok", !!ok);
+    cStatus.classList.toggle("is-err", !ok && !!msg);
+  }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  if (cForm) {
+    cForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("#c-name"), from = $("#c-from"), subject = $("#c-subject"), message = $("#c-message");
+      var fields = [
+        { el: name, ok: name && name.value.trim(), msg: "Indiquez votre nom." },
+        { el: from, ok: from && validEmail(from.value.trim()), msg: "Indiquez un e-mail valide." },
+        { el: message, ok: message && message.value.trim(), msg: "Écrivez un message." }
+      ];
+      var firstBad = null;
+      fields.forEach(function (f) {
+        if (!f.el) return;
+        var wrap = f.el.closest(".c-field");
+        if (wrap) wrap.classList.toggle("is-bad", !f.ok);
+        f.el.setAttribute("aria-invalid", f.ok ? "false" : "true");
+        if (!f.ok && !firstBad) firstBad = f;
+      });
+      if (firstBad) {
+        showStatus(firstBad.msg, false);
+        firstBad.el.focus();
+        return;
+      }
+      var sub = (subject && subject.value.trim()) || "Message depuis le portfolio";
+      var body = "Nom : " + name.value.trim() + "\nE-mail : " + from.value.trim() + "\n\n" + message.value.trim();
+      showStatus("", true);
+      window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
+    });
+    cForm.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var wrap = t.closest(".c-field");
+      if (wrap) wrap.classList.remove("is-bad");
+      t.removeAttribute("aria-invalid");
+      if (cStatus && !cStatus.hidden && cStatus.classList.contains("is-err")) showStatus("", true);
+    });
+  }
 
   render();
 })();
