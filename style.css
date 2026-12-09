@@ -239,7 +239,7 @@ html[data-theme="dark"] .pill-btn.dark { color: #142139; }
 .term-bar .d { width: 0.55rem; height: 0.55rem; border-radius: var(--radius-pill); background: #43505c; }
 .term-bar .d.r { background: #c2410c; } .term-bar .d.y { background: #ffd582; } .term-bar .d.g { background: #8dacf8; }
 .term-title { margin-left: 0.5rem; color: #b9c2ca; font-family: var(--mono); font-size: var(--text-label); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.term-body { margin: 0; padding: 1rem 1.1rem 1.1rem; min-height: 20.5rem; font-family: var(--mono); font-size: 0.875rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term-body { margin: 0; padding: 1rem 1.1rem 1.1rem; min-height: 20.5rem; font-family: var(--mono); font-size: 0.875rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: break-word; }
 .t-prompt { color: #8dacf8; } .t-cmd { color: #f2eee4; } .t-out { color: #b9c2ca; } .t-key { color: #bbccff; } .t-val { color: #f2eee4; }
 .cursor { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: text-bottom; background: #8dacf8; animation: blink 1.05s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -445,13 +445,28 @@ html[data-theme="dark"] .b-ico.mono, html[data-theme="dark"] .ico.mono img { fil
 .row { display: flex; align-items: center; gap: 0.9rem; padding: 0.95rem 1.25rem; }
 .row-ico { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border: 1px solid var(--border); border-radius: var(--radius-input); background: var(--soft); color: var(--fg); }
 .row-main { flex: 1; min-width: 0; }
-.row-title { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-.row-sub { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.row-title { font-weight: 600; line-height: 1.35; overflow-wrap: break-word; }
+.row-sub { color: var(--muted); font-family: var(--mono); font-size: var(--text-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.45; }
 .row-date { flex: none; color: var(--muted); font-size: 0.8125rem; font-weight: 500; text-align: right; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: none; justify-content: flex-end; }
 
 /* ---------- Contact ---------- */
-.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.9fr); gap: 1.1rem; align-items: start; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.1rem; align-items: start; }
+.contact .row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.85rem;
+  row-gap: 0.65rem;
+}
+.contact .row-ico { grid-row: 1 / span 2; margin-top: 0.2rem; }
+.contact .row-main { min-width: 0; }
+.contact .row-title { overflow-wrap: break-word; word-break: normal; }
+.contact .row-actions {
+  grid-column: 2;
+  justify-content: flex-start;
+}
+.contact .row-actions .pill-btn { padding-inline: 1rem; }
 .contact .c-head { margin: 0; padding: 1rem 1.25rem 0.85rem; border-bottom: 1px solid var(--border); }
 .contact .card > .card-title { margin-bottom: 0.9rem; }
 .c-form { display: grid; gap: 0.8rem; }
@@ -528,6 +543,7 @@ html[data-theme="dark"] .j-osm-major { stroke: #c5d0dc; opacity: 0.7; }
 .j-btn:disabled { opacity: 0.35; cursor: default; }
 .j-count { color: var(--muted); font-family: var(--mono); font-size: var(--text-label); font-weight: 600; font-variant-numeric: tabular-nums; }
 .journey-panel {
+  position: relative;
   display: grid; align-content: start; gap: 0.75rem;
   height: 0; min-height: 100%; overflow-y: auto; overscroll-behavior: contain;
   scroll-snap-type: y proximity;
@@ -578,9 +594,79 @@ body.menu-open .icon-btn .i-close { display: block; }
   .main { margin-left: 0; padding: 0; min-height: calc(100vh - 3.5rem); }
   .panel { min-height: calc(100vh - 3.5rem); border-radius: 1.5rem 1.5rem 0 0; }
   .topbar-title { font-family: var(--font); font-weight: 600; letter-spacing: 0; }
-  .page { padding: 1.5rem 1.25rem 2rem; }
+  .page { padding: 1.5rem 1.25rem 2rem; min-width: 0; overflow-x: clip; }
+  .view, .card, .featured, .f-card, .page-head { min-width: 0; }
+  [data-route="accueil"] .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  [data-route="accueil"] .who {
+    align-items: flex-start;
+    max-width: 100%;
+    min-width: 0;
+  }
+  [data-route="accueil"] .who > div { min-width: 0; }
+  [data-route="accueil"] .page-head h1 {
+    font-size: clamp(2.15rem, 10vw, 3.25rem);
+    max-width: 100%;
+  }
+  [data-route="accueil"] .lede { max-width: 100%; }
+  .edition { width: 100%; gap: 0.35rem 0.85rem; }
+  .fig { min-width: 0; }
+  .fig-label { overflow-wrap: break-word; }
   .featured, .detail, .mm-feats, .journey, .contact { grid-template-columns: 1fr; }
-  .journey-panel { height: auto; min-height: 0; max-height: 22rem; }
+  .journey { gap: 0.85rem; }
+  .journey-map { padding: 0.65rem 0.65rem 0.5rem; }
+  .j-map { display: flex; flex-direction: column; gap: 0.2rem; }
+  .j-map-name { left: 0.65rem; top: 0.55rem; }
+  .j-nav {
+    position: static;
+    transform: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.2rem 0 0.05rem;
+  }
+  .j-btn svg { transform: rotate(-90deg); }
+  .j-dot, .j-nb { display: none; }
+  .j-city:not(.is-here) text { display: none; }
+  .j-city:not(.is-here) circle { opacity: 0.45; }
+  .j-city.is-here text {
+    font-size: 18px;
+    paint-order: stroke fill;
+    stroke: var(--card);
+    stroke-width: 3px;
+  }
+  .j-osm-credit { font-size: 12px; }
+  .journey-panel {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.65rem;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: 0.15rem 0 0.4rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .journey-panel::-webkit-scrollbar { display: none; }
+  .journey-stop {
+    flex: 0 0 86%;
+    width: 86%;
+    max-width: 86%;
+    scroll-snap-align: start;
+    filter: blur(1.5px);
+    opacity: 0.5;
+  }
+  .journey-stop.is-on { opacity: 1; filter: none; }
   .mm-gallery { grid-template-columns: 1fr 1fr; }
   .f-lead { flex-direction: column; }
   .stage.big { height: 17rem; }
@@ -588,22 +674,28 @@ body.menu-open .icon-btn .i-close { display: block; }
 @media (max-width: 640px) {
   .project-grid { grid-template-columns: 1fr; }
   .fig-list { grid-template-columns: repeat(2, 1fr); }
+  .fig { padding: 0.85rem 0.9rem 0.9rem; }
   .fig:nth-child(odd) { border-left: 0; }
   .fig:nth-child(n+3) { border-top: 1px solid var(--border); }
-  .term-body { font-size: 0.74rem; min-height: 18.5rem; padding: 0.85rem; }
+  .term-body { font-size: 0.74rem; min-height: 16.5rem; padding: 0.85rem; }
   .row { flex-wrap: wrap; padding: 0.85rem 1rem; }
   .row-date { width: 100%; text-align: left; padding-left: 3.1rem; margin-top: -0.4rem; }
   .row .pill-btn { margin-left: 3.1rem; }
   .row .row-actions { width: 100%; margin-left: 3.1rem; justify-content: flex-start; }
   .row .row-actions .pill-btn { margin-left: 0; }
+  .contact .row { display: grid; }
+  .contact .row .row-actions { width: auto; margin-left: 0; }
+  .contact .row .pill-btn { margin-left: 0; }
   body { font-size: 1rem; }
   .lede, .f-line, .mm-copy p { font-size: 1.125rem; }
   .page-head h1 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
-  [data-route="accueil"] .page-head h1 { font-size: clamp(3rem, 12vw, 3.5rem); }
+  [data-route="accueil"] .page-head h1 { font-size: clamp(2.15rem, 11vw, 2.75rem); }
   .section-title { font-size: clamp(1.75rem, 8vw, 2.25rem); }
   .card-head { flex-wrap: wrap; }
   .stage { height: 13rem; }
-  .stage.stage-mm { height: auto; min-height: 19rem; }
+  .stage.stage-mm { height: auto; min-height: 14.5rem; padding: 0.85rem; }
+  .stage-mm .mm-shot { width: 4.55rem; border-radius: 0.7rem; }
+  .mm-row-shots { gap: 0.4rem; }
   .stage.big { height: 15rem; }
   .mm-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.85rem; padding-bottom: 0.35rem; }
   .mm-gallery li, .ln-phones li { flex: 0 0 13rem; scroll-snap-align: start; }

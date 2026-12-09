@@ -278,6 +278,21 @@
   if (jRoad && jRoad.getTotalLength) {
     try { jRoadLen = jRoad.getTotalLength(); } catch (e) { jRoadLen = 0; }
   }
+  function jMobile() {
+    return window.matchMedia("(max-width: 899px)").matches;
+  }
+  function scrollStop(stop) {
+    if (!stop || !jPanel) return;
+    jLock = true;
+    var behavior = reduce ? "auto" : "smooth";
+    if (jMobile()) {
+      var delta = stop.getBoundingClientRect().left - jPanel.getBoundingClientRect().left;
+      jPanel.scrollTo({ left: jPanel.scrollLeft + delta, behavior: behavior });
+    } else {
+      jPanel.scrollTo({ top: stop.offsetTop, behavior: behavior });
+    }
+    window.setTimeout(function () { jLock = false; }, 450);
+  }
   function setJourney(n, fromScroll) {
     if (!jLen) return;
     jStep = Math.max(0, Math.min(jLen - 1, n));
@@ -291,11 +306,7 @@
       if (on) el.setAttribute("aria-current", "true");
       else el.removeAttribute("aria-current");
     });
-    if (!fromScroll && stop && stop.scrollIntoView) {
-      jLock = true;
-      stop.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
-      window.setTimeout(function () { jLock = false; }, 420);
-    }
+    if (!fromScroll) scrollStop(stop);
     function showSvg(el, on) {
       if (!el) return;
       el.classList.toggle("is-off", !on);
@@ -312,7 +323,8 @@
     });
     if (jMe) {
       jMe.style.transform = "";
-      jMe.setAttribute("transform", "translate(" + (jPos[spot] || jPos.koudougou) + ")");
+      var scale = jMobile() ? 1.4 : 1;
+      jMe.setAttribute("transform", "translate(" + (jPos[spot] || jPos.koudougou) + ") scale(" + scale + ")");
     }
     if (jCount) jCount.textContent = (jStep + 1) + " / " + jLen;
     if (jUp) jUp.disabled = jStep === 0;
@@ -345,11 +357,27 @@
     }, { root: jPanel, threshold: [0.45, 0.7, 0.9] });
     jStops.forEach(function (el) { io.observe(el); });
   }
+  if (jPanel) {
+    var jScrollT;
+    jPanel.addEventListener("scroll", function () {
+      if (jLock || !jMobile()) return;
+      window.clearTimeout(jScrollT);
+      jScrollT = window.setTimeout(function () {
+        var origin = jPanel.getBoundingClientRect().left;
+        var best = 0, bestDist = Infinity;
+        jStops.forEach(function (el, i) {
+          var d = Math.abs(el.getBoundingClientRect().left - origin);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        if (best !== jStep) setJourney(best, true);
+      }, 90);
+    }, { passive: true });
+  }
   document.addEventListener("keydown", function (e) {
     if (parse().route !== "parcours") return;
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-    if (e.key === "ArrowUp") { e.preventDefault(); setJourney(jStep - 1); }
-    if (e.key === "ArrowDown") { e.preventDefault(); setJourney(jStep + 1); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); setJourney(jStep - 1); }
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); setJourney(jStep + 1); }
   });
   setJourney(0);
 
