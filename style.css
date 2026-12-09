@@ -215,8 +215,8 @@ html[data-theme="dark"] .b-ico.mono, html[data-theme="dark"] .ico.mono img { fil
     radial-gradient(ellipse at 50% 35%, color-mix(in srgb, #14532d 26%, transparent), transparent 68%),
     var(--soft);
 }
-.csc-mark, .ia-mark, .vente-mark { width: 4.6rem; height: auto; transition: transform 0.3s cubic-bezier(.2,.8,.2,1); }
-.p-card:hover .csc-mark, .p-card:hover .ia-mark, .p-card:hover .vente-mark { transform: translateY(-3px) scale(1.04); }
+.csc-mark, .ia-mark, .vente-mark, .vs-mark { width: 4.6rem; height: auto; transition: transform 0.3s cubic-bezier(.2,.8,.2,1); }
+.p-card:hover .csc-mark, .p-card:hover .ia-mark, .p-card:hover .vente-mark, .p-card:hover .vs-mark { transform: translateY(-3px) scale(1.04); }
 .thumb-ia {
   background:
     radial-gradient(ellipse at 50% 35%, color-mix(in srgb, #0f766e 28%, transparent), transparent 68%),
@@ -227,6 +227,13 @@ html[data-theme="dark"] .b-ico.mono, html[data-theme="dark"] .ico.mono img { fil
   background:
     radial-gradient(ellipse at 50% 35%, color-mix(in srgb, #6098ED 22%, transparent), transparent 68%),
     radial-gradient(ellipse at 80% 70%, color-mix(in srgb, #F5BE1B 16%, transparent), transparent 70%),
+    var(--soft);
+}
+.thumb-vs {
+  color: #0f766e;
+  background:
+    radial-gradient(ellipse at 50% 35%, color-mix(in srgb, #0f766e 24%, transparent), transparent 68%),
+    radial-gradient(ellipse at 88% 88%, color-mix(in srgb, #2563eb 16%, transparent), transparent 70%),
     var(--soft);
 }
 .thumb-mobile { background: radial-gradient(ellipse at 75% 15%, color-mix(in srgb, #a78bfa 26%, transparent), transparent 62%), radial-gradient(ellipse at 15% 95%, color-mix(in srgb, #34d399 20%, transparent), transparent 62%), var(--soft); }
@@ -353,6 +360,13 @@ html[data-theme="dark"] .b-ico.mono, html[data-theme="dark"] .ico.mono img { fil
     radial-gradient(ellipse 50% 50% at 78% 78%, color-mix(in srgb, #F5BE1B 14%, transparent), transparent 70%),
     var(--soft);
 }
+.vs-hero {
+  padding: 0.85rem; border-radius: 0.7rem;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 42%, color-mix(in srgb, #0f766e 10%, transparent), transparent 72%),
+    var(--soft);
+}
+.vs-hero img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
 
 /* ---------- Stack ---------- */
 .stack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; align-items: start; }
