@@ -14,8 +14,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=og16">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=og19">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
@@ -31,7 +31,7 @@
   <div class="scrim" id="scrim" hidden></div>
 
   <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
-    <div class="sb-top"><a class="logo" href="#/accueil" aria-label="Accueil, Askia Rachid KONATE">AK</a></div>
+    <div class="sb-top"><a class="logo" href="#/accueil" aria-label="Accueil, Askia Rachid KONATE">AK</a><p class="masthead">Journal</p></div>
 
     <div class="search" id="search">
       <label class="vh" for="search-input">Rechercher</label>
@@ -73,11 +73,12 @@
 
       <!-- ACCUEIL -->
       <section class="view" data-route="accueil" aria-labelledby="h-accueil">
+        <p class="edition" aria-hidden="true"><span>Ouagadougou</span><span>Édition locale</span><span>Décembre 2026</span></p>
         <div class="page-head">
           <div class="who">
             <span class="avatar" aria-hidden="true">AK</span>
             <div><h1 id="h-accueil" tabindex="-1">Askia Rachid KONATE</h1>
-            <p class="muted">Ingénieur des Systèmes d’Information, développeur full stack</p></div>
+            <p class="lede">Ingénieur des Systèmes d’Information, développeur full stack</p></div>
           </div>
           <p class="loc"><svg  width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Ouagadougou, Burkina Faso</p>
         </div>
@@ -127,6 +128,7 @@
 
       <!-- STACK -->
       <section class="view" data-route="stack" aria-labelledby="h-stack">
+        <p class="edition" aria-hidden="true"><span>Ouagadougou</span><span>Outils</span><span>Décembre 2026</span></p>
         <div class="page-head"><h1 id="h-stack" tabindex="-1">Stack</h1></div>
         <div class="stack-grid">
         <section class="card"><h2 class="card-title">Back-end</h2><ul class="tech-grid"><li class="tech" data-search-tech="Python"><span class="ico" data-i="Py"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.classList.add('miss')"></span><span class="tech-name">Python</span></li><li class="tech" data-search-tech="Django"><span class="ico mono" data-i="Dj"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.classList.add('miss')"></span><span class="tech-name">Django</span></li><li class="tech" data-search-tech="DRF"><span class="ico miss" data-i="DR"></span><span class="tech-name">DRF</span></li><li class="tech" data-search-tech="Flask"><span class="ico mono" data-i="Fl"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.classList.add('miss')"></span><span class="tech-name">Flask</span></li><li class="tech" data-search-tech="Celery"><span class="ico" data-i="Ce"><img src="https://cdn.simpleicons.org/celery/37814A" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.classList.add('miss')"></span><span class="tech-name">Celery</span></li><li class="tech" data-search-tech="Keycloak"><span class="ico" data-i="Kc"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keycloak/keycloak-original.svg" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.classList.add('miss')"></span><span class="tech-name">Keycloak</span></li></ul></section>
@@ -138,6 +140,7 @@
 
       <!-- PROJETS -->
       <section class="view" data-route="projets" aria-labelledby="h-projets">
+        <p class="edition" aria-hidden="true"><span>Ouagadougou</span><span>Sommaire</span><span>Décembre 2026</span></p>
         <div class="page-head"><h1 id="h-projets" tabindex="-1">Projets</h1></div>
         <h2 class="section-title">Projets phares</h2>
         <ul class="featured">
@@ -581,10 +584,11 @@
 
       <!-- PARCOURS -->
       <section class="view" data-route="parcours" aria-labelledby="h-parcours">
+        <p class="edition" aria-hidden="true"><span>Ouagadougou</span><span>Itinéraire</span><span>Décembre 2026</span></p>
         <div class="page-head">
           <div>
             <h1 id="h-parcours" tabindex="-1">Parcours</h1>
-            <p class="muted">Le Burkina d’abord. Ensuite, on entre dans Ouaga.</p>
+            <p class="lede">Le Burkina d’abord. Ensuite, on entre dans Ouaga.</p>
           </div>
         </div>
 
@@ -1676,10 +1680,11 @@
 
       <!-- CONTACT -->
       <section class="view" data-route="contact" aria-labelledby="h-contact">
+        <p class="edition" aria-hidden="true"><span>Ouagadougou</span><span>Courrier</span><span>Décembre 2026</span></p>
         <div class="page-head">
           <div>
             <h1 id="h-contact" tabindex="-1">Contact</h1>
-            <p class="muted">Mail, téléphone ou GitHub. À Ouagadougou.</p>
+            <p class="lede">Mail, téléphone ou GitHub. À Ouagadougou.</p>
           </div>
           <p class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Ouagadougou, Burkina Faso</p>
         </div>
@@ -1780,6 +1785,6 @@
   </div>
 
   <noscript><style>.view[hidden]{display:block!important}</style></noscript>
-  <script src="script.js?v=og16"></script>
+  <script src="script.js?v=og19"></script>
 </body>
 </html>

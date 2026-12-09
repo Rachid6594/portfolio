@@ -123,6 +123,10 @@
       else a.removeAttribute("aria-current");
     });
     var h1 = $("h1", views[r.route]);
+    var page = views[r.route];
+    page.classList.remove("ink-in");
+    void page.offsetWidth;
+    page.classList.add("ink-in");
     var name = r.route === "accueil" ? "Accueil" : h1.textContent.trim();
     topTitle.textContent = name;
     document.title = r.route === "accueil" ? TITLE + " | Développeur full stack" : name + " | " + TITLE;
