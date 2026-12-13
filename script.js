@@ -203,6 +203,7 @@
   function openList(show) {
     list.hidden = !show;
     input.setAttribute("aria-expanded", show ? "true" : "false");
+    document.body.classList.toggle("search-open", !!show);
     if (!show) { active = -1; input.removeAttribute("aria-activedescendant"); }
   }
   function renderList() {
@@ -244,6 +245,12 @@
     }
   });
   box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget)) openList(false); });
+  document.addEventListener("mousedown", function (e) {
+    if (!document.body.classList.contains("search-open")) return;
+    if (box.contains(e.target)) return;
+    openList(false);
+    input.blur();
+  });
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
       e.preventDefault();
