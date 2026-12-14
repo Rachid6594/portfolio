@@ -14,8 +14,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=lat12">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600&amp;family=Syne:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=navette2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
@@ -31,7 +31,7 @@
   <div class="scrim" id="scrim" hidden></div>
 
   <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
-    <div class="sb-top"><a class="logo" href="#/accueil" aria-label="Accueil, Askia Rachid KONATE">AK</a><p class="masthead">Portfolio</p></div>
+    <div class="sb-top"><a class="logo" href="#/accueil" aria-label="Accueil, Askia Rachid KONATE">AK</a><p class="masthead">12°22′ N</p></div>
 
     <div class="search" id="search">
       <label class="vh" for="search-input">Rechercher</label>
@@ -75,6 +75,7 @@
       <section class="view" data-route="accueil" aria-labelledby="h-accueil">
         <p class="edition" aria-hidden="true"><span>Ouagadougou</span><span>Édition locale</span><span>Décembre 2026</span></p>
         <div class="page-head hero">
+          <canvas class="loom" id="loom" aria-hidden="true"></canvas>
           <div class="hero-copy">
             <p class="hero-kicker"><i aria-hidden="true"></i>Ouagadougou · 12°22′ N</p>
             <h1 id="h-accueil" tabindex="-1"><span class="hn-a">Askia Rachid</span> <span class="hn-b">KONATE</span></h1>
@@ -122,6 +123,7 @@
         </section>
 
         <h2 class="section-title">Projets phares</h2>
+        <p class="rail-note">Faire défiler de côté</p>
         <ul class="featured">
           <li class="project is-lead" data-project><article class="card f-card f-lead" data-search-project="Mobile Money" data-search-stack="Flutter Dart Android" data-search-href="#/projets/mobile-money"><div class="stage stage-mm" aria-hidden="true"><div class="mm-row-shots"><img width="390" height="844" class="mm-shot" src="images/mm-verrou.png" alt="" loading="lazy" decoding="async"><img width="390" height="844" class="mm-shot" src="images/mm-accueil.png" alt="" loading="lazy" decoding="async"><img width="390" height="844" class="mm-shot" src="images/mm-comptes.png" alt="" loading="lazy" decoding="async"><img width="390" height="844" class="mm-shot" src="images/mm-stats.png" alt="" loading="lazy" decoding="async"></div></div><div class="f-body"><p class="pill">Projet perso</p><h3>Mobile Money</h3><p class="f-line">Paiements, dépôts, retraits : faire la part des choses, tout en local sur le téléphone.</p><p class="f-role"><span>Rôle</span> Auteur</p><ul class="badges" aria-label="Technologies"><li class="badge"><img class="b-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">Flutter</li></ul><a class="pill-btn" href="#/projets/mobile-money">Voir le projet</a></div></article></li>
           <li class="project" data-project><article class="card f-card" data-search-project="Lanaya" data-search-stack="Django DRF React Vite Flutter PostgreSQL Redis" data-search-href="#/projets/lanaya"><div class="stage stage-lanaya stage-photo" aria-hidden="true"><img width="1440" height="900" src="images/lanaya-site.jpg" alt="" loading="lazy" decoding="async"></div><div class="f-body"><p class="pill">Projet phare</p><h3>Lanaya</h3><p class="f-line">Réserver un produit et le payer en plusieurs fois, via Mobile Money.</p><p class="f-role"><span>Rôle</span> Responsable développement</p><ul class="badges" aria-label="Technologies"><li class="badge"><img class="b-ico mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">Django</li><li class="badge"><img class="b-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">React</li><li class="badge"><img class="b-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">Flutter</li></ul><a class="pill-btn" href="#/projets/lanaya">Voir le projet</a></div></article></li>
@@ -150,6 +152,7 @@
         <p class="edition" aria-hidden="true"><span>Ouagadougou</span><span>Sommaire</span><span>Décembre 2026</span></p>
         <div class="page-head"><h1 id="h-projets" tabindex="-1">Projets</h1></div>
         <h2 class="section-title">Projets phares</h2>
+        <p class="rail-note">Faire défiler de côté</p>
         <ul class="featured">
           <li class="project is-lead" data-project-f><article class="card f-card f-lead" data-search-project="Mobile Money" data-search-stack="Flutter Dart Android" data-search-href="#/projets/mobile-money"><div class="stage stage-mm" aria-hidden="true"><div class="mm-row-shots"><img width="390" height="844" class="mm-shot" src="images/mm-verrou.png" alt="" loading="lazy" decoding="async"><img width="390" height="844" class="mm-shot" src="images/mm-accueil.png" alt="" loading="lazy" decoding="async"><img width="390" height="844" class="mm-shot" src="images/mm-comptes.png" alt="" loading="lazy" decoding="async"><img width="390" height="844" class="mm-shot" src="images/mm-stats.png" alt="" loading="lazy" decoding="async"></div></div><div class="f-body"><p class="pill">Projet perso</p><h3>Mobile Money</h3><p class="f-line">Paiements, dépôts, retraits : faire la part des choses, tout en local sur le téléphone.</p><p class="f-role"><span>Rôle</span> Auteur</p><ul class="badges" aria-label="Technologies"><li class="badge"><img class="b-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">Flutter</li></ul><a class="pill-btn" href="#/projets/mobile-money">Voir le projet</a></div></article></li>
           <li class="project" data-project-f><article class="card f-card" data-search-project="Lanaya" data-search-stack="Django DRF React Vite Flutter PostgreSQL Redis" data-search-href="#/projets/lanaya"><div class="stage stage-lanaya stage-photo" aria-hidden="true"><img width="1440" height="900" src="images/lanaya-site.jpg" alt="" loading="lazy" decoding="async"></div><div class="f-body"><p class="pill">Projet phare</p><h3>Lanaya</h3><p class="f-line">Réserver un produit et le payer en plusieurs fois, via Mobile Money.</p><p class="f-role"><span>Rôle</span> Responsable développement</p><ul class="badges" aria-label="Technologies"><li class="badge"><img class="b-ico mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">Django</li><li class="badge"><img class="b-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">React</li><li class="badge"><img class="b-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="" width="14" height="14" onerror="this.remove()" loading="lazy" decoding="async">Flutter</li></ul><a class="pill-btn" href="#/projets/lanaya">Voir le projet</a></div></article></li>
@@ -1823,6 +1826,6 @@
   </div>
 
   <noscript><style>.view[hidden]{display:block!important}</style></noscript>
-  <script src="script.js?v=lat12"></script>
+  <script src="script.js?v=navette"></script>
 </body>
 </html>

@@ -1,37 +1,34 @@
-# Latitude — rationale
+# Navette — rationale
 
-Direction retenue pour le portfolio d’Askia Rachid KONATE : **Latitude**. Le site se lit comme un instrument de relevé, pas comme un tableau de bord ni comme un motif « africain » plaqué. Une seule couleur chromatique, la latérite (la terre ferrugineuse du plateau), sert de repère d’enregistrement. Le reste est encre et papier. Le lieu est déjà dans le contenu — Ouagadougou — et la règle graduée du héros reprend ses coordonnées publiques (12°22′ N), sans ajouter de biographie.
+Latitude restait un journal élégant : rail, cartes, une seule teinte, beaucoup d’air. La revue du propriétaire a raison : ce n’était pas une rupture. **Navette** remplace cette direction.
 
-## Ce que font les portfolios qui tiennent aujourd’hui
+Le site est un métier à tisser. Le Faso Dan Fani — le coton tissé en bandes étroites, puis cousues — et le bogolan — le contraste boue / coton — deviennent un moteur graphique, pas un motif collé. Un canvas dessine des laizes de largeurs irrégulières, une trame fine, quelques marques géométriques abstraites (barres, pas un symbole sacré recopié). La souris déplace la navette sur la laize qu’elle survole. Le nom occupe une laize unie, pour que le contraste ne dépende pas du motif.
 
-Les sélections d’[Awwwards](https://www.awwwards.com/), [Godly](https://godly.website/), [SiteInspire](https://www.siteinspire.com/) et [Bestfolios](https://bestfolios.com/) convergent : le travail prime, le décor se tait, la page s’ouvre sur une typographie assez grande pour porter le nom sans illustration d’appoint.
+## Ce que les sites primés font, et ce qu’on n’a pas copié
 
-Références utilisées, et ce qui en a été gardé :
+Relevé 2026, pour le geste, pas pour le style d’un auteur :
 
-- **Brittany Chiang** — navigation fixe, filets, étiquettes en monospace, projets lisibles avant toute décoration. Ici : rail latéral, état courant marqué par un filet, métadonnées (rôle, stack, lieu) en IBM Plex Mono.
-- **Lee Robinson** — clarté, peu de chrome, la performance fait partie du dessin. Ici : pas de grain animé (repeint permanent), images en `loading="lazy"` avec largeur et hauteur, une seule famille d’affichage.
-- **Josh Comeau** — le mouvement explique quelque chose. Ici : le terminal tape le profil (déjà là, conservé), la règle du héros se trace à l’arrivée, les photos de cas s’approchent légèrement au survol. Rien ne boucle pour faire joli.
-- **Rauno Freiberg** — un accent, beaucoup d’air, le détail comme signal de soin. Ici : la latérite n’habille pas les fonds ; elle souligne, focalise, et teinte le curseur du terminal.
-- **Paco Coursey** et le champ **Ctrl K** des interfaces type **Linear** — la recherche est un instrument, pas un filtre caché. Ici : Ctrl K ouvre une palette centrée (pages, projets, technos), fermable à Échap, navigable au clavier.
-- **Linear** — grille, filets 1 px, rayons courts, aucune ombre décorative au repos. L’ombre n’apparaît que le temps de la palette, pour la détacher du reste.
+- [G. Colombel, Site of the Day Awwwards, octobre 2026](https://www.awwwards.com/sites/g-colombel-portfolio-2026) — plein écran, interaction à la souris, transitions. Ici : la navette suit le pointeur ; pas de preloader, pas de WebGL.
+- [Victor Furuya ’26](https://hireadrian.com/award-winning-websites/) — la typographie est le layout, les projets sont numérotés comme un instrument. Ici : Syne en très grand, le nom est la page.
+- [Benjamin Righetti](https://www.awwwards.com/sites/benjamin-righetti) — défilement qui mélange vertical et horizontal. Ici : les projets phares sont une bande horizontale au bureau (la molette la fait avancer tant qu’il reste du chemin, puis la page reprend). Au téléphone, les mêmes projets s’empilent : pas de scroll piégé.
+- [Jesper Landberg](https://www.awwwards.com/sites/jesper-landberg-2) et [Maria Vasilyeva, SOTD octobre 2026](https://www.awwwards.com/sites/maria-vasilyeva-portfolio) — galerie et menu comme espaces, pas comme tableau de bord.
+- Godly, SiteInspire, Bestfolios : le plein cadre et une idée tenable d’un bout à l’autre. On n’empile pas curseur custom, smooth-scroll forcé et Three.js.
 
-## Principes appliqués
+Le rail latéral et les cartes uniformes disparaissent. La navigation est une barre fine, ou un menu plein écran au téléphone. Les fiches s’ouvrent en images bord à bord.
 
-- **Hiérarchie.** Le nom est le plus grand objet de l’accueil. Le rôle vient ensuite, en serif optique plus petit. Les titres de page, puis les titres de cas, puis le corps. Une seule chose crie.
-- **Échelle typographique.** Fraunces (affichage, axe optique) pour le nom et les titres ; Outfit pour l’interface et le texte ; IBM Plex Mono pour les coordonnées, la stack, le terminal. Corps 17 px, interligne 1.55. Les labels mono sont en capitales, léger espacement, jamais sous 12 px.
-- **Rythme 8 px.** Espacements, hauteurs de champ (48 px) et gouttières tombent sur 8, 16, 24, 32, 48, 64, 96.
-- **Contraste WCAG AA.** Encre `#1C1915` sur papier `#F4F0E7`. Latérite texte `#8C3418` réservée aux labels sur papier, pas au petit texte blanc sur fond coloré. Les boutons pleins utilisent `#9A3E1C` avec un blanc cassé (contraste supérieur à 4,5:1). En sombre, le texte `#F3EEE6` sur `#101412`, l’accent `#F0C2A4` pour le texte, et un bouton dont le texte est sombre sur latérite claire. Le focus est un anneau 2 px, décalé, visible dans les deux thèmes.
-- **Gestalt.** Proximité : métadonnées collées au titre, stack collée à l’action. Similarité : toutes les cartes de cas partagent le même squelette (image, pastille, titre, ligne, technologies). Continuité : la règle latérite relie le héros, l’état courant du menu et le curseur du terminal.
-- **Couleur retenue.** Deux thèmes, une teinte. Pas de dégradé arc-en-ciel, pas des bandes du drapeau, pas de wax. Les logos de la stack gardent leurs couleurs de marque ; l’interface, non.
-- **Mouvement utile, et `prefers-reduced-motion`.** L’arrivée de page est une courte translation. Elle disparaît si l’utilisateur demande moins de mouvement, de même que le zoom des photos et le tracé de la règle. Le curseur du terminal continue de clignoter : c’est l’état du champ, pas une animation d’ambiance.
-- **La performance est un choix graphique.** HTML, CSS et JS statiques, sans build. Pas de librairie d’animation. Les images hors écran sont paresseuses et réservent leur place (`width` / `height`) pour éviter le saut. Les polices passent par `display=swap`.
+## Principes tenus
 
-## Ce qui rend ce dessin distinct
+- **Hiérarchie.** Une seule chose crie : le nom, sur une laize unie. Le rôle, puis les bandes de projets, puis le texte.
+- **Contraste WCAG AA.** Le texte de lecture ne repose pas sur le motif. Encre `#1A120E` sur coton `#F3EBDD`. Bande de repères : `#F8F1E8` sur `#6E2416`. En sombre, `#F6EFE6` sur `#100D0C`. Les boutons pleins : `#FFF8F3` sur `#8E2E1C`. Focus 2 px, décalé.
+- **Rythme.** Le pas reste de 8 px. Les laizes, elles, sont irrégulières : c’est le tissage, pas la grille de l’interface.
+- **Mouvement utile.** La navette montre où est le pointeur. L’arrivée du nom est une montée courte. `prefers-reduced-motion` fige le tissu (un seul dessin), coupe l’aimant des boutons, le défilement animé et les révélations. Le curseur système reste en place.
+- **Clavier.** Liens réels, menu plein écran piégé, Échap, Ctrl K, états `aria-current`. La bande horizontale ne vole la molette qu’entre ses deux bouts.
+- **Performance.** Canvas 2D mis en cache : le tissu est dessiné une fois, seule la navette bouge. Pas de librairie. Images paresseuses, dimensions réservées. Polices en `display=swap`.
 
-La plupart des portfolios d’ingénieurs copient soit le bleu nuit « terminal générique », soit une vitrine très blanche type produit SaaS. Latitude part du fait que le travail d’Askia reste souvent **sur la machine** (Mobile Money en local, Ollama, embeddings, edge) et **au Burkina**. La métaphore n’est pas le coucher de soleil : c’est le relevé. Coordonnées, filet, terminal, carte du parcours déjà présente. La latérite remplace le cobalt du thème précédent, qui rapprochait le site d’un dashboard quelconque.
+## Distinctif
 
-Le rail et la page partagent la même toile. Le grand panneau arrondi posé sur un fond noir — la métaphore « application » — est retiré. Les cartes de projets deviennent des cas : l’image touche les bords, le texte tient en dessous, toute la carte est la cible du lien « Voir le projet ».
+Un portfolio d’ingénieur primé est souvent noir, blanc, et une typo grotesque. Navette prend le métier à tisser burkinabè comme structure : des bandes, une navette, un contraste de boue et de coton. Le terminal, la recherche et les fiches restent. Le lieu affiché est toujours Ouagadougou, avec la coordonnée publique 12°22′ N déjà utilisée comme repère, pas comme biographie nouvelle.
 
 ## Hors contenu
 
-Aucun fait, chiffre, client ou témoignage n’a été ajouté. Les libellés d’interface ont été resserrés (le mot-clef du rail passe de « Journal » à « Portfolio »). Ollama, Mistral et Embeddings entrent dans la stack, parce qu’ils sont déjà dans les pages de projets. Les noms des trois langues comptées à l’accueil ne figurent nulle part dans les sources : un commentaire `TODO` les marque, sans liste inventée.
+Aucun fait, client, chiffre ou témoignage ajouté. Ollama, Mistral et Embeddings restent dans la stack. Les trois langues comptées ne sont toujours pas nommées : le commentaire `TODO` demeure.

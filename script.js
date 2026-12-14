@@ -131,6 +131,8 @@
     topTitle.textContent = name;
     document.title = r.route === "accueil" ? TITLE + " | Développeur full stack" : name + " | " + TITLE;
     setMenu(false, true);
+    document.body.classList.toggle("is-home", r.route === "accueil");
+    if (window.loomResize) window.loomResize();
     if (r.route === "accueil" && !homeSeen) { homeSeen = true; if (termPlay) termPlay(); playCounts(); }
     if (r.route === "parcours") {
       if (jRoad && !jRoadLen) {
@@ -464,6 +466,138 @@
       if (wrap) wrap.classList.remove("is-bad");
       t.removeAttribute("aria-invalid");
       if (cStatus && !cStatus.hidden && cStatus.classList.contains("is-err")) showStatus("", true);
+    });
+  }
+
+  /* ---------- Navette : tissu mis en cache, navette au pointeur ---------- */
+  var loom = $("#loom");
+  if (loom && loom.getContext) {
+    var lctx = loom.getContext("2d", { alpha: false });
+    var lcache = document.createElement("canvas");
+    var lcx = lcache.getContext("2d", { alpha: false });
+    var lptr = { x: 0.72, y: 0.45, on: false };
+    var lrun = false, lraf = 0;
+    var lwidths = [26, 74, 12, 110, 18, 46, 150, 8, 34, 88, 16, 58, 22];
+    function lpalette() {
+      return theme() === "dark"
+        ? ["#100d0c", "#9a3418", "#c6a36a", "#f3e6d4", "#1c3834", "#e2b15a", "#3a221c", "#e7d7c3", "#6e2416"]
+        : ["#f3ebdd", "#1a120e", "#8e2e1c", "#e7c98a", "#1c3834", "#f7f1e8", "#6b3a22", "#c4a574", "#efe6d8"];
+    }
+    function buildLoom() {
+      var w = loom.clientWidth, h = loom.clientHeight;
+      if (w < 2 || h < 2) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      lcache.width = Math.max(1, Math.floor(w * dpr));
+      lcache.height = Math.max(1, Math.floor(h * dpr));
+      loom.width = lcache.width;
+      loom.height = lcache.height;
+      lcx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var cols = lpalette();
+      lcx.fillStyle = cols[0];
+      lcx.fillRect(0, 0, w, h);
+      var x = 0, i = 0;
+      while (x < w + 40) {
+        var bw = lwidths[i % lwidths.length];
+        lcx.fillStyle = cols[(i + 1) % cols.length];
+        lcx.fillRect(x, 0, bw, h);
+        lcx.globalAlpha = 0.16;
+        lcx.fillStyle = (i % 2) ? "#f6efe6" : "#1a120e";
+        var y;
+        for (y = 0; y < h; y += 5) lcx.fillRect(x, y, bw, 1);
+        lcx.globalAlpha = 1;
+        if (i % 5 === 0) {
+          lcx.globalAlpha = 0.7;
+          lcx.fillStyle = (i % 10 === 0) ? "#1a120e" : "#f3e6d4";
+          for (y = 18; y < h; y += 42) lcx.fillRect(x + bw * 0.32, y, Math.max(3, bw * 0.3), 7);
+          lcx.globalAlpha = 1;
+        }
+        x += bw;
+        i++;
+      }
+      if (reduce) lctx.drawImage(lcache, 0, 0);
+    }
+    function paintShuttle(t) {
+      var w = loom.clientWidth, h = loom.clientHeight;
+      if (w < 2 || h < 2) return;
+      lctx.drawImage(lcache, 0, 0, loom.width, loom.height, 0, 0, w, h);
+      var colsX = 0, i = 0, bw = 0;
+      var target = lptr.on ? lptr.x * w : ((t / 2800) % 1) * w;
+      while (colsX < w) {
+        bw = lwidths[i % lwidths.length];
+        if (target >= colsX && target < colsX + bw) break;
+        colsX += bw;
+        i++;
+      }
+      var sy = lptr.on ? lptr.y * h : ((t / 3500) % 1) * h;
+      lctx.globalAlpha = 0.85;
+      lctx.fillStyle = "#f6efe6";
+      lctx.fillRect(colsX, sy - 5, bw, 10);
+      lctx.globalAlpha = 0.35;
+      lctx.fillStyle = "#e7c98a";
+      lctx.fillRect(colsX, sy - 14, bw, 4);
+      lctx.globalAlpha = 1;
+    }
+    function lframe(t) {
+      if (!lrun) return;
+      var view = loom.closest(".view");
+      if (view && view.hidden) { lrun = false; return; }
+      paintShuttle(t || 0);
+      lraf = requestAnimationFrame(lframe);
+    }
+    function loomResize() {
+      buildLoom();
+      if (reduce) return;
+      if (!lrun) { lrun = true; lraf = requestAnimationFrame(lframe); }
+    }
+    window.loomResize = loomResize;
+    var host = loom.parentElement;
+    if (host) {
+      host.addEventListener("pointermove", function (e) {
+        var r = loom.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        lptr.x = (e.clientX - r.left) / r.width;
+        lptr.y = (e.clientY - r.top) / r.height;
+        lptr.on = true;
+      });
+      host.addEventListener("pointerleave", function () { lptr.on = false; });
+    }
+    window.addEventListener("resize", loomResize);
+    if ("ResizeObserver" in window && host) new ResizeObserver(loomResize).observe(host);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { lrun = false; cancelAnimationFrame(lraf); }
+      else if (!reduce) loomResize();
+    });
+    themeBtn.addEventListener("click", function () { setTimeout(loomResize, 0); });
+    loomResize();
+  }
+
+  /* ---------- Bande horizontale : la molette avance, puis la page reprend ---------- */
+  if (!reduce) {
+    $$(".featured").forEach(function (rail) {
+      rail.addEventListener("wheel", function (e) {
+        if (window.innerWidth < 900) return;
+        if (rail.scrollWidth <= rail.clientWidth + 8) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        var max = rail.scrollWidth - rail.clientWidth;
+        var next = rail.scrollLeft + e.deltaY;
+        if ((e.deltaY > 0 && rail.scrollLeft >= max - 1) || (e.deltaY < 0 && rail.scrollLeft <= 0)) return;
+        e.preventDefault();
+        rail.scrollLeft = Math.max(0, Math.min(max, next));
+      }, { passive: false });
+    });
+  }
+
+  /* ---------- Boutons aimantés (hors cartes, le lien y couvre déjà toute la surface) ---------- */
+  if (!reduce && window.matchMedia("(pointer: fine)").matches) {
+    $$(".hero-actions .pill-btn, .page-head .pill-btn").forEach(function (btn) {
+      btn.addEventListener("pointermove", function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.28;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.4;
+        btn.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+      });
+      btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
     });
   }
 
