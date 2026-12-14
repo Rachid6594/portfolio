@@ -311,7 +311,7 @@ body.search-open .results { border-color: transparent; box-shadow: var(--shadow)
 .fig:first-child { border-left: 0; }
 .fig-label {
   font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--on-band) 82%, transparent);
+  color: var(--on-band);
 }
 .fig-num {
   font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 5vw, 4rem);
@@ -539,6 +539,22 @@ html[data-theme="dark"] img.mono { filter: brightness(0) invert(1); }
 .tech-name { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: -0.03em; }
 
 .card { padding: 0; border: 0; border-radius: 0; background: transparent; }
+/* .card est déclaré après .figures, .f-card et .stage-card : à spécificité égale il effaçait leur fond. */
+.card.figures {
+  padding: 0;
+  background: var(--band);
+  color: var(--on-band);
+}
+.card.f-card {
+  padding: 0;
+  background: var(--ink);
+  color: var(--cotton);
+}
+.card.stage-card {
+  padding: 1rem var(--pad);
+  background: var(--ink);
+  color: var(--cotton);
+}
 .card-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 0.75rem; }
 .card-title { font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.04em; }
 
